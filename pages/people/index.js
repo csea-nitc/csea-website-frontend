@@ -3,6 +3,7 @@ import BatchSection from '@/components/people/BatchSection'
 import axios from 'axios'
 import { BACKEND_URL } from '@/lib/constants'
 import { groupByBatch } from '@/lib/utils'
+import { placeholderMembers } from '@/lib/placeholderMembers'
 
 async function fetchAllMembers() {
 	const members = []
@@ -41,8 +42,13 @@ export async function getServerSideProps() {
 			}
 		})
 
-		return { props: { batches: groupByBatch(members) } }
+		return { props: { batches: groupByBatch(members.length ? members : placeholderMembers) } }
 	} catch (err) {
+		// 404: the backend doesn't have the member collection yet
+		if (err?.response?.status === 404) {
+			return { props: { batches: groupByBatch(placeholderMembers) } }
+		}
+
 		console.error('Failed to fetch members: ', err?.message)
 		return { props: { batches: [] } }
 	}
