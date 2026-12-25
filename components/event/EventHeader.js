@@ -21,7 +21,7 @@ export default function EventHeader({ id, slug, imageUrl, tag, date, title, desc
 							<span className={styles['date']}>{formatDate(date) ?? '--'}</span>
 						</div>
 						<h4 className={styles['title']}>{title ?? '--'}</h4>
-						<p className={`font-ibmplexmono ${styles['number']}`}>{description ?? '--'} Images</p>
+						<p className={`font-ibmplexmono ${styles['number']}`}>{description ?? '--'}</p>
 					</div>
 				</div>
 			</div>

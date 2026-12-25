@@ -1,0 +1,72 @@
+.wrapper {
+	display: flex;
+	padding: 32px;
+}
+
+.years {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	width: 200px;
+	flex-shrink: 0;
+	padding-right: 24px;
+	position: sticky;
+	top: calc(var(--navbar-height) + var(--sub-nav-height) + 32px);
+	height: fit-content;
+}
+
+.year {
+	padding: 10px 12px;
+	text-align: left;
+	white-space: nowrap;
+	font-family: 'IBM Plex Mono', monospace;
+	font-size: 15px;
+	line-height: 1.2;
+	text-transform: uppercase;
+	color: var(--primary-light);
+}
+
+.year:hover {
+	color: var(--primary);
+}
+
+.selected,
+.selected:hover {
+	background-color: var(--primary);
+	color: var(--white);
+}
+
+.content {
+	flex: 1;
+	min-width: 0;
+	min-height: 50vh;
+	padding-left: 24px;
+	border-left: 1px solid var(--border-color);
+}
+
+@media (max-width: 1070px) {
+	.wrapper {
+		flex-direction: column;
+		gap: 24px;
+		padding: 24px;
+	}
+
+	.years {
+		position: static;
+		flex-direction: row;
+		width: 100%;
+		padding-right: 0;
+		overflow-x: auto;
+	}
+
+	.content {
+		padding-left: 0;
+		border-left: none;
+	}
+}
+
+@media (max-width: 640px) {
+	.wrapper {
+		padding: 16px 10px 24px;
+	}
+}
