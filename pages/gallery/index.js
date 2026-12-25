@@ -1,22 +1,21 @@
 import { useEffect, useState } from 'react'
-import { firstThree, formatGallery, latestEventsFilter } from '@/lib/utils'
+import { firstX, formatGallery } from '@/lib/utils'
 import Fuse from 'fuse.js'
 import axios from 'axios'
 
-import styles from './gallery.module.css'
 import SubNav from '@/components/common/SubNav'
-import SectionTitle from '@/components/common/SectionTitle'
-import BlogPostHorizontal from '@/components/blog/BlogPostHorizontal'
 import Archive from '@/components/common/Archive'
-import LatestGalleries from '@/components/gallery/LatestGalleries'
-import GalleryHorizontal from '@/components/gallery/GalleryHorizontal'
-import { BACKEND_URL } from '@/lib/constants'
+import CardGrid, { LatestSection } from '@/components/common/CardGrid'
+import GalleryVertical from '@/components/gallery/GalleryVertical'
+import { BACKEND_URL, LATEST_COUNT } from '@/lib/constants'
 // import { log } from 'console'
 
 export async function getServerSideProps() {
 	try {
 		let res = await axios.get(`${BACKEND_URL()}/api/galleries` ,{
 			params: {
+				'pagination[pageSize]': 100,
+
 				// 'populate[event][populate][cover]' : '*',
 				// 'populate[event][populate][event_category]' : '*',
 				// 'populate[images]': '*'
@@ -61,7 +60,7 @@ export async function getServerSideProps() {
 			return { id: item?.id, name: item?.name }
 		})
 
-		const latestGalleries = firstThree(galleries);
+		const latestGalleries = firstX(galleries, LATEST_COUNT);
 		const archiveGallery = galleries;
 
 		return {
@@ -119,36 +118,44 @@ export default function Gallery({ galleries, eventCategories, latestGalleries, a
 			<SubNav
 				pageTitle='Gallery'
 				links={[
-					{ name: 'Feautured', href: '/gallery#featuredGallery' },
-					{ name: 'Archive', href: '/gallery#archiveGallery' },
+					{ name: 'Featured', href: '/gallery#featuredGallery' },
+					{ name: 'Archive', href: '/gallery#archive' },
 				]}
 			/>
 
-			<LatestGalleries latestGalleries={latestGalleries} id='featuredGallery' />
+			<LatestSection id='featuredGallery'>
+				{latestGalleries?.map((item) => (
+					<GalleryVertical
+						key={item?.id}
+						slug={item?.slug}
+						imageUrl={item?.cover_img}
+						tag={item?.event_category?.name || ''}
+						date={item?.date}
+						title={item?.title}
+						count={item?.count}
+					/>
+				))}
+			</LatestSection>
 
 			<Archive
-				id={'archiveGallery'}
 				categories={eventCategories}
 				onSelectedCategoriesChange={setSelectedCategories}
 				onSearchQueryChange={setSearchQuery}
 			>
-				{shownArchiveGallery?.map((item) => (
-					<div className={styles['blog-post-horizontal-wrapper']} key={item?.id}>
-						<GalleryHorizontal
-							id={item?.id}
+				<CardGrid>
+					{shownArchiveGallery?.map((item) => (
+						<GalleryVertical
+							key={item?.id}
 							slug={item?.slug}
 							imageUrl={item?.cover_img}
 							tag={item?.event_category?.name || ''}
-							date={item?.date || 'No Date Available'}
+							date={item?.date}
 							title={item?.title}
 							count={item?.count}
-
 						/>
-					</div>
-				))}
+					))}
+				</CardGrid>
 			</Archive>
-
-			<div style={{ height: 400 }}></div>
 		</>
 	)
 }

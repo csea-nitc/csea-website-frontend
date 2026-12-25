@@ -1,0 +1,46 @@
+.grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+	gap: 16px 24px;
+	width: 100%;
+}
+
+/* Cards cap their own width for the home page slider; here the column decides */
+.grid > * > * {
+	max-width: none;
+}
+
+.section {
+	padding: 32px;
+}
+
+.grid h4 {
+	font-size: 20px;
+}
+
+@media (max-width: 1070px) {
+	.section {
+		padding: 24px;
+	}
+}
+
+@media (max-width: 640px) {
+	.grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 8px 12px;
+	}
+
+	.grid h4 {
+		font-size: 16px;
+	}
+
+	/* Let the date drop below the tag in narrow columns */
+	.grid div:has(> span) {
+		flex-wrap: wrap;
+		row-gap: 8px;
+	}
+
+	.section {
+		padding: 24px 10px;
+	}
+}

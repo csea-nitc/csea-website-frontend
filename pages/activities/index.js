@@ -1,14 +1,13 @@
 import { useEffect, useState } from 'react'
-import { firstThree, firstX, formatEvent, latestEventsFilter } from '@/lib/utils'
+import { firstX, formatEvent } from '@/lib/utils'
 import Fuse from 'fuse.js'
 import axios from 'axios'
 
-import styles from './activities.module.css'
 import SubNav from '@/components/common/SubNav'
-import LatestActivites from '@/components/activities/LatestActivites'
+import CardGrid, { LatestSection } from '@/components/common/CardGrid'
 import Archive from '@/components/common/Archive'
-import ActivitiesHorizontal from '@/components/activities/ActivitesHorizontal'
-import { BACKEND_URL } from '@/lib/constants'
+import ActivitiesVertical from '@/components/activities/ActivitiesVertical'
+import { BACKEND_URL, LATEST_COUNT } from '@/lib/constants'
 
 export async function getServerSideProps() {
 	try {
@@ -18,14 +17,14 @@ export async function getServerSideProps() {
 			return { id: item?.id, name: item?.name }
 		})
 
-		res = await axios.get(`${BACKEND_URL()}/api/events?populate=*`)
+		res = await axios.get(`${BACKEND_URL()}/api/events?populate=*&sort=date:desc&pagination[pageSize]=100`)
 
 		const events = res?.data?.data?.map(formatEvent)
 		events?.sort((a, b) => {
 			return new Date(b?.date) - new Date(a?.date); // Sort by descending order of date
 		});
 
-		const latestEvents = firstX(events, 3);
+		const latestEvents = firstX(events, LATEST_COUNT);
 		console.debug("Event Categories: ", eventCategories);
 		console.debug("Latest Events: ", latestEvents);
 		console.debug("All Events: ", events);
@@ -92,30 +91,37 @@ export default function Activities({ latestEvents, eventCategories, events }) {
 				]}
 			/>
 
-			<LatestActivites latestEvents={latestEvents} />
+			<LatestSection id='events'>
+				{latestEvents?.map((item) => (
+					<ActivitiesVertical
+						key={item?.id}
+						slug={item?.slug}
+						imageUrl={item?.cover_img}
+						tag={item?.event_category?.name || ''}
+						date={item?.date}
+						title={item?.title}
+					/>
+				))}
+			</LatestSection>
 
 			<Archive
 				categories={eventCategories}
 				onSelectedCategoriesChange={setSelectedCategories}
 				onSearchQueryChange={setSearchQuery}
 			>
-				{shownArchiveEvents?.map((item) => (
-					<div className={styles['blog-post-horizontal-wrapper']} key={item?.id}>
-						<ActivitiesHorizontal
-							id={item?.id}
+				<CardGrid>
+					{shownArchiveEvents?.map((item) => (
+						<ActivitiesVertical
+							key={item?.id}
 							slug={item?.slug}
 							imageUrl={item?.cover_img}
 							tag={item?.event_category?.name || ''}
-							date={item?.date || 'No Date Available'}
+							date={item?.date}
 							title={item?.title}
-							baseUrl={'event'}
-
 						/>
-					</div>
-				))}
+					))}
+				</CardGrid>
 			</Archive>
-
-			<div style={{ height: 400 }}></div>
 		</>
 	)
 }

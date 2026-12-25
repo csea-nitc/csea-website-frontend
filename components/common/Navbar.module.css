@@ -117,7 +117,7 @@
 	text-underline-offset: 3px;
 }
 
-@media (max-width:800px){
+@media (max-width:900px){
 	.navbar-wrapper{
 		scrollbar-width: 0px;
 	}
