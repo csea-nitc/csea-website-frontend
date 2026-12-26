@@ -1,15 +1,15 @@
-import { formatBlog, formatEvent } from '@/lib/utils'
+import { formatEvent, formatImages } from '@/lib/utils'
 import axios from 'axios'
 
 import RichText from '@/components/common/RichText'
 
 import styles from './event.module.css'
 import EventHeader from '@/components/event/EventHeader'
-import Link from 'next/link'
+import PhotoGrid from '@/components/gallery/PhotoGrid'
 import SectionTitle from '@/components/common/SectionTitle'
 import { BACKEND_URL } from '@/lib/constants'
 
-export default function Event({ event,slug }) {
+export default function Event({ event, images }) {
 	return (
 		<div className={styles['event-post']}>
 			<div className='absolute top-2 left-2'>
@@ -30,17 +30,8 @@ export default function Event({ event,slug }) {
 			/>
 			
 			<div className={styles['rich-text-wrapper']}>
-				<div className='galleryLink w-full bg-[#EEF9FF] h-20 flex items-center p-4'>
-					<div className='w-full flex flex-col h-full'>
-						<h3 className='font-epilogue text-2xl'>Gallery</h3>
-						<p  className='font-inter text-sm'>View this event&apos;s gallery</p>
-					</div>
-					<div className='w-max px-4 py-0  h-max border-l border-[var(--border-color)] cursor-pointer transition-transform hover:-translate-y-1 '>
-						<Link href={`/gallery/${slug}`} className='bg-[var(--primary)] p-2 px-4 rounded-full text-white'>VIEW</Link>
-					</div>
-
-				</div>
 				<RichText content={event?.body} />
+				{images?.length > 0 && <PhotoGrid images={images} title={event?.title} />}
 			</div>
 		</div>
 	)
@@ -49,17 +40,18 @@ export default function Event({ event,slug }) {
 export async function getServerSideProps(context) {
 	try {
 		const slug = context.params?.slug
-		let res = await axios.get(
-			`${BACKEND_URL()}/api/events/?filters[slug][$eq]=${slug}&populate=*`
+		const res = await axios.get(
+			`${BACKEND_URL()}/api/events/?filters[slug][$eq]=${slug}&populate[cover]=true&populate[event_category]=true&populate[gallery][populate][images]=true`
 		)
 
 		const events = res?.data?.data?.map(formatEvent)
 		const event = events.length === 0 ? null : events[0]
+		const images = event?.gallery?.images?.map(formatImages)
 
 		return { 
 			props: { 
 				event: event ?? null ,
-				slug: slug ?? null
+				images: images ?? []
 			}, 
 			notFound: !event 
 		}
@@ -68,7 +60,7 @@ export async function getServerSideProps(context) {
 		return { 
 			props: {
 				event: null ,
-				slug: null
+				images: []
 			} 
 		}
 	}

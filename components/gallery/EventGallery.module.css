@@ -1,0 +1,45 @@
+.event + .event {
+	margin-top: 40px;
+	padding-top: 40px;
+	border-top: 1px solid var(--border-color);
+}
+
+.meta {
+	display: flex;
+	align-items: center;
+	flex-wrap: wrap;
+	gap: 8px 12px;
+	margin-bottom: 12px;
+}
+
+.date {
+	font-family: 'IBM Plex Mono', monospace;
+	font-size: 14px;
+	font-weight: 500;
+	line-height: 0.8;
+	text-transform: uppercase;
+}
+
+.title {
+	margin-bottom: 16px;
+	font-family: 'Epilogue', sans-serif;
+	font-size: 24px;
+	font-weight: 500;
+	line-height: 1.2;
+}
+
+.title a:hover {
+	text-decoration: underline;
+	text-underline-offset: 4px;
+}
+
+@media (max-width: 640px) {
+	.event + .event {
+		margin-top: 28px;
+		padding-top: 28px;
+	}
+
+	.title {
+		font-size: 20px;
+	}
+}

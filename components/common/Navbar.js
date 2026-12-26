@@ -13,6 +13,7 @@ const links = [
 	{ name: 'Yearbook', href: '/yearbook' },
 	{ name: 'Activities', href: '/activities' },
 	{ name: 'Gallery', href: '/gallery' },
+	{ name: 'People', href: '/people' },
 	{ name: 'Contact', href: '/contact' },
 	{ name: 'About', href: '/about' },
 ]

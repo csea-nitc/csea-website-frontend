@@ -9,7 +9,7 @@ export default function ActivitiesVertical({ slug, index, imageUrl, tag, date, t
 	return (
 		<Link href={'/event/' + slug}>
 			<div className={styles['activities-vertical']}>
-				<span className={styles['index']}>{formatIndex(index)}</span>
+				{index != null && <span className={styles['index']}>{formatIndex(index)}</span>}
 				<div className={styles['image']} style={{ backgroundImage: `url(${imageUrl})`, backgroundSize: 'cover' }}></div>
 				<div className={styles['top']}>
 					<div className={styles['tag-date-wrapper']}>
