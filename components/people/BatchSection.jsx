@@ -6,19 +6,24 @@ function initials(name) {
 }
 
 export default function BatchSection({ batch, members }) {
+	// Batches with no photos at all are shown as a compact list of names
+	const hasPhotos = members.some((member) => member.image)
+
 	return (
 		<section id={batch} className={styles['section']}>
 			<SectionTitle title={batch} />
-			<ul className={styles['grid']}>
+			<ul className={`${styles['grid']} ${hasPhotos ? '' : styles['names-only']}`}>
 				{members.map((member) => (
 					<li key={member.id}>
-						<div className={styles['photo']}>
-							{member.image
-								? <img src={member.image} alt={member.name} loading='lazy' />
-								: <span aria-hidden='true'>{initials(member.name)}</span>}
-						</div>
+						{hasPhotos && (
+							<div className={styles['photo']}>
+								{member.image
+									? <img src={member.image} alt={member.name} loading='lazy' />
+									: <span aria-hidden='true'>{initials(member.name)}</span>}
+							</div>
+						)}
 						<h3 className={styles['name']}>{member.name}</h3>
-						<p className={styles['position']}>{member.position}</p>
+						{member.position && <p className={styles['position']}>{member.position}</p>}
 					</li>
 				))}
 			</ul>

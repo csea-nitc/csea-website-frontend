@@ -36,7 +36,7 @@ export async function getServerSideProps() {
 				id: item?.id,
 				name: item?.name,
 				batch: item?.batch,
-				position: item?.position,
+				position: item?.position ?? null,
 				image: imagePath ? BACKEND_URL() + imagePath : null,
 			}
 		})
