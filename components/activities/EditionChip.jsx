@@ -1,7 +1,7 @@
 import React from 'react'
 import styles from './EditionChip.module.css'
 
-const EditionChip = ({number, onClick, isSelected, date}) => {
+const EditionChip = ({number, onClick, isSelected, date, year}) => {
   return (
     <>
     <div className={`${styles.container} ${isSelected ? styles.selected : ''}`} onClick={onClick}>
@@ -10,14 +10,10 @@ const EditionChip = ({number, onClick, isSelected, date}) => {
       <span>Edition</span>
       <span>{number}</span>
       <span>:</span>
-      <span>{date}</span>
+      <span>{year}</span>
     </div>
     <div className={`${styles.containerMobile} ${isSelected ? styles.selectedMobile : ''}`} onClick={onClick}>
-      <img src='/svgs/tag-triangle.svg' alt='triangle' />
-      <span>Ed.</span>
-      <span>{number}</span>
-      <span>:</span>
-      <span>{date}</span>
+      <span>{`Ed. ${number} (${year})`}</span>
     </div>
     </>
   )

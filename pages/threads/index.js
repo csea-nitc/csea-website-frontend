@@ -2,6 +2,7 @@ import { useState } from 'react'
 import SubNav from '@/components/common/SubNav'
 import ThreadsNav from '@/components/activities/ThreadsNav'
 import ThreadsExpanded from '@/components/activities/ThreadsExpanded'
+import styles from './threads.module.css'
 import axios from 'axios'
 import { BACKEND_URL } from '@/lib/constants'
 
@@ -56,7 +57,7 @@ export default function Threads({ editions, threads }) {
 				pageTitle='Threads'
 			/>
 
-			<div className='flex w-full h-max '>
+			<div className={styles.container}>
 				{/* Threads Navigation */}
 				<ThreadsNav
 					editions={editions}
