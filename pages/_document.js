@@ -6,7 +6,7 @@ export default function Document() {
 		<Html lang='en'>
 			<Head>
 				{/* <title>CSEA NIT Calicut - Computer Science &amp; Engineering Association</title> */}
-				<link rel='icon' type='image/x-icon' href='favicon.png'></link>
+				<link rel='icon' type='image/x-icon' href='/favicon.png'></link>
 
 				<link rel='preconnect' href='https://fonts.googleapis.com' />
 				<link rel='preconnect' href='https://fonts.gstatic.com' crossOrigin="true" />
