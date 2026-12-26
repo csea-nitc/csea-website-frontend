@@ -67,8 +67,6 @@ export default function Threads({ editions, threads }) {
 				{/* Render Singular Thread */}
 				<ThreadsExpanded edition={activeEditionData} />	
 			</div>
-
-			{/* <div style={{ height: 400 }}></div> */}
 		</>
 	)
 }

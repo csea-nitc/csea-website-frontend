@@ -32,11 +32,7 @@ const ThreadsExpanded = ({ edition }) => {
 
   return (
 
-    <div key={edition?.edition} className={` ${styles.container} flex justify-center`}>
-
-      {/* <div className={styles.coverContainer}>
-        <div  className={styles.cover} style={{ background: `url(${edition?.cover})`, backgroundSize: 'contain', backgroundRepeat: 'no-repeat' }} ></div>
-      </div> */}
+    <div key={edition?.edition} className={`${styles.container}`}>
       <div className={styles.cover}>
         <Image 
           src={edition?.cover} 
