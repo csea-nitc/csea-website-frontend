@@ -30,8 +30,8 @@ export default function Event({ event, images }) {
 			/>
 			
 			<div className={styles['rich-text-wrapper']}>
-				{images?.length > 0 && <PhotoGrid images={images} title={event?.title} />}
 				<RichText content={event?.body} />
+				{images?.length > 0 && <PhotoGrid images={images} title={event?.title} />}
 			</div>
 		</div>
 	)
