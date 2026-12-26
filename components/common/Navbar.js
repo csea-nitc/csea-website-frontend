@@ -21,6 +21,7 @@ const links = [
 export default function Navbar() {
 	const scrollDirection = useScrollDirection()
 	const router = useRouter()
+	const isActive = (href) => router.pathname === href || router.pathname.startsWith(`${href}/`)
 	const [menuOpen, setMenuOpen] = useState(false);
 
 	const toggleMenu = () => {
@@ -38,7 +39,7 @@ export default function Navbar() {
 				<div className={styles['links-wrapper']}>
 					{links?.map((item) => (
 						<Link key={item?.href} href={item?.href}>
-							<span className={`${styles['link']} ${router.pathname === item?.href ? styles['selected-link'] : ''}`}>
+							<span className={`${styles['link']} ${isActive(item?.href) ? styles['selected-link'] : ''}`}>
 								{item?.name}
 							</span>
 						</Link>
@@ -54,7 +55,7 @@ export default function Navbar() {
 				<div className={styles['links-wrapper-mobile']} style={{ display: menuOpen ? 'flex' : 'none' }}>
 					{links?.map((item) => (
 						<Link key={item?.href} href={item?.href}>
-							<span className={`${styles['link-mobile']} ${router.pathname === item?.href ? styles['selected-link'] : ''}`} onClick={()=> setMenuOpen(false)}>
+							<span className={`${styles['link-mobile']} ${isActive(item?.href) ? styles['selected-link'] : ''}`} onClick={()=> setMenuOpen(false)}>
 								{item?.name}
 							</span>
 						</Link>
