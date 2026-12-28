@@ -7,7 +7,7 @@ export async function getServerSideProps() {
 		const members = (await getMembers()).filter(({ batch }) => !hasGraduated(batch))
 
 		// Oldest batch first, so the office bearers are at the top
-		return { props: { batches: groupByBatch(members).reverse() } }
+		return { props: { batches: groupByBatch(members, { oldestFirst: true }) } }
 	} catch (err) {
 		console.error('Failed to fetch members: ', err?.message)
 		return { props: { batches: [] } }
