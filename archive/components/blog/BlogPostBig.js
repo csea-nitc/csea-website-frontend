@@ -2,7 +2,7 @@ import { formatDate } from '@/lib/utils.js'
 
 import Tag from '@/components/common/Tag'
 import Link from 'next/link'
-import AuthorChip from '@/components/common/AuthorChip'
+import AuthorChip from '@/archive/components/common/AuthorChip'
 
 import styles from './BlogPostBig.module.css'
 

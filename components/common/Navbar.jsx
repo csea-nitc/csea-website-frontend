@@ -29,7 +29,6 @@ export default function Navbar() {
 	};
 
 	return (
-		// <div className={`${styles['navbar-wrapper']} ${scrollDirection === 'down' ? styles['hide-nav'] : ''}`}>
 		<div className={`${styles['navbar-wrapper']} ${scrollDirection === 'down' ? styles['hide-nav'] : ''}`}>
 			<nav className={styles['navbar']}>
 				<Link href='/'>
@@ -61,10 +60,7 @@ export default function Navbar() {
 						</Link>
 					))}
 				</div>
-
-
 			</nav>
 		</div>
-		
 	)
 }

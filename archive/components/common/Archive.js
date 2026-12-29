@@ -1,8 +1,8 @@
 import { useState } from 'react'
 
 import SectionTitle from '@/components/common/SectionTitle'
-import SearchBox from '@/components/common/SearchBox'
-import Chip from '@/components/common/Chip'
+import SearchBox from '@/archive/components/common/SearchBox'
+import Chip from '@/archive/components/common/Chip'
 
 import styles from './Archive.module.css'
 

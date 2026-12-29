@@ -1,4 +1,3 @@
-import Links from '@/components/common/Links';
 import MissionVision from '@/components/common/MissionVision';
 import { BACKEND_URL } from '@/lib/constants';
 import axios from 'axios';
@@ -73,8 +72,6 @@ const About = ({ AboutImg }) => {
           </div>
         </div>
       </div>
-
-      {/* <Links /> */}
 
     </div>
   );

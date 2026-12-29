@@ -2,7 +2,7 @@ import { formatBlog } from '@/lib/utils'
 import axios from 'axios'
 
 import RichText from '@/components/common/RichText'
-import BlogPostHeader from '@/components/blog-post/BlogPostHeader'
+import BlogPostHeader from '@/archive/components/blog-post/BlogPostHeader'
 
 import styles from './blog-post.module.css'
 import { BACKEND_URL } from '@/lib/constants'

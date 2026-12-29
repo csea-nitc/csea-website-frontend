@@ -1,10 +1,8 @@
 import { formatDate } from '@/lib/utils'
 
-import AuthorChip from '@/components/common/AuthorChip'
 import Tag from '@/components/common/Tag'
 
 import styles from './GalleryHeader.module.css'
-import SectionTitle from '@/components/common/SectionTitle'
 
 export default function GalleryHeader({ id, slug, imageUrl, tag, date, title, description, gallery_category }) {
 	return (

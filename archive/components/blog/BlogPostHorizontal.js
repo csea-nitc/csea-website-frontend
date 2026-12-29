@@ -1,7 +1,7 @@
 import { formatDate } from '@/lib/utils.js'
 
 import Tag from '@/components/common/Tag'
-import AuthorChip from '@/components/common/AuthorChip'
+import AuthorChip from '@/archive/components/common/AuthorChip'
 import Link from 'next/link'
 
 import styles from './BlogPostHorizontal.module.css'

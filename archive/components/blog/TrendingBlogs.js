@@ -1,4 +1,4 @@
-import Slider from '@/components/common/Slider'
+import Slider from '@/archive/components/common/Slider'
 import BlogPostVertical from '@/components/blog/BlogPostVertical'
 import SectionTitle from '@/components/common/SectionTitle'
 

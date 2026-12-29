@@ -1,12 +1,10 @@
 import { formatDate } from '@/lib/utils'
 
-import AuthorChip from '@/components/common/AuthorChip'
 import Tag from '@/components/common/Tag'
 
 import styles from './EventHeader.module.css'
-import SectionTitle from '@/components/common/SectionTitle'
 
-export default function EventHeader({ id, slug, imageUrl, tag, date, title, description, event_category }) {
+export default function EventHeader({ imageUrl, tag, date, title, description }) {
 	return (
 		<div className={styles['event-post-header']}>
 			<div className={styles['top']}>

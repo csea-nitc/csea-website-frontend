@@ -18,15 +18,11 @@ export default function Event({ event, images }) {
 			
 
 			<EventHeader
-				id={event?.id}
-				slug={event?.slug}
 				imageUrl={event?.cover_img}
 				description={event?.description}
-				event_category={event?.event_category}
 				tag={event?.event_category?.name}
 				date={event?.date}
 				title={event?.title}
-				body={event?.body}
 			/>
 			
 			<div className={styles['rich-text-wrapper']}>

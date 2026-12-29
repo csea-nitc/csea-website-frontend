@@ -8,7 +8,7 @@ import SectionTitle from '@/components/common/SectionTitle'
 import BlogPostHorizontal from '@/components/blog/BlogPostHorizontal'
 import SubNav from '@/components/common/SubNav'
 import TrendingBlogs from '@/components/blog/TrendingBlogs'
-import Archive from '@/components/common/Archive'
+import Archive from '@/archive/components/common/Archive'
 
 import styles from './blog.module.css'
 import { BACKEND_URL } from '@/lib/constants'

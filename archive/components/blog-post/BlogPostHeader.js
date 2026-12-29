@@ -1,6 +1,6 @@
 import { formatDate } from "@/lib/utils";
 
-import AuthorChip from "@/components/common/AuthorChip";
+import AuthorChip from "@/archive/components/common/AuthorChip";
 import Tag from "@/components/common/Tag";
 import SectionTitle from "@/components/common/SectionTitle";
 import styles from "./BlogPostHeader.module.css";
