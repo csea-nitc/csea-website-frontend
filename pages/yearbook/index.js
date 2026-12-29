@@ -1,5 +1,5 @@
 import SubNav from '@/components/common/SubNav'
-import YearBookGrid from '@/components/activities/YearBookGrid'
+import YearBookGrid from '@/components/yearbook/YearBookGrid'
 import axios from 'axios'
 import { BACKEND_URL } from '@/lib/constants'
 

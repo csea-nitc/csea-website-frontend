@@ -4,7 +4,7 @@ import axios from 'axios'
 import SubNav from '@/components/common/SubNav'
 import CardGrid from '@/components/common/CardGrid'
 import YearFilter from '@/components/common/YearFilter'
-import ActivitiesVertical from '@/components/activities/ActivitiesVertical'
+import ActivityCard from '@/components/activities/ActivityCard'
 import { BACKEND_URL } from '@/lib/constants'
 
 export async function getServerSideProps() {
@@ -37,7 +37,7 @@ export default function Activities({ events }) {
 				{(shownEvents) => (
 					<CardGrid>
 						{shownEvents.map((item) => (
-							<ActivitiesVertical
+							<ActivityCard
 								key={item?.id}
 								slug={item?.slug}
 								imageUrl={item?.cover_img}

@@ -3,12 +3,12 @@ import { formatDate, formatIndex } from '@/lib/utils.js'
 import Tag from '@/components/common/Tag'
 import Link from 'next/link'
 
-import styles from './ActivitiesVertical.module.css'
+import styles from './ActivityCard.module.css'
 
-export default function ActivitiesVertical({ slug, index, imageUrl, tag, date, title }) {
+export default function ActivityCard({ slug, index, imageUrl, tag, date, title }) {
 	return (
 		<Link href={'/event/' + slug}>
-			<div className={styles['activities-vertical']}>
+			<div className={styles['activity-card']}>
 				{index != null && <span className={styles['index']}>{formatIndex(index)}</span>}
 				<div className={styles['image']} style={{ backgroundImage: `url(${imageUrl})`, backgroundSize: 'cover' }}></div>
 				<div className={styles['top']}>

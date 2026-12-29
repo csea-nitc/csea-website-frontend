@@ -1,6 +1,6 @@
 import styles from './LatestGalleries.module.css'
-import Latest from '../activities/Latest'
-import SectionTitle from '../common/SectionTitle'
+import Latest from '../../../components/activities/Latest'
+import SectionTitle from '../../../components/common/SectionTitle'
 import GalleryVertical from './GalleryVertical';
 
 export default function LatestGalleries({ latestGalleries }) {

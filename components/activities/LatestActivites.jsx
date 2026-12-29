@@ -1,7 +1,7 @@
 import SectionTitle from '@/components/common/SectionTitle'
 
 import styles from './LatestActivites.module.css'
-import ActivitiesVertical from './ActivitiesVertical'
+import ActivityCard from './ActivityCard'
 import Latest from './Latest'
 import Button from '../common/Button'
 
@@ -21,7 +21,7 @@ export default function LatestActivites({ latestEvents, title, more }) {
 				<Latest spacerClassName={styles['slider-spacer']} className={' min-w-full '}>
 					{latestEvents?.map((item, index) => (
 						<div className={styles['blog-post-vertical-wrapper']} key={item?.id}>
-							<ActivitiesVertical
+							<ActivityCard
 								index={index + 1}
 								id={'#' + item?.id}
 								slug={item?.slug}

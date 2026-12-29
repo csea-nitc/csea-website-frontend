@@ -1,0 +1,25 @@
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 32px 24px;
+    width: 100%;
+    padding: 32px 24px 64px;
+}
+
+.empty {
+    width: 100%;
+    padding: 64px 24px;
+    font-family: var(--font-ibm);
+    font-size: 14px;
+    text-align: center;
+    color: var(--primary-light);
+}
+
+@media screen and (max-width: 770px) {
+    .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px 16px;
+        padding: 24px 16px 48px;
+    }
+
+}
