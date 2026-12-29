@@ -1,0 +1,271 @@
+:global(html):has(.home),
+:global(body):has(.home) {
+  min-width: 0;
+}
+
+.home {
+  --home-muted: #41558b;
+  display: block;
+  width: min(100% - clamp(2rem, 4vw, 4rem), 96rem);
+  margin-inline: auto;
+  padding-bottom: clamp(3rem, 8vw, 7rem);
+  min-height: calc(100vh - var(--navbar-height));
+  overflow: visible;
+  font-family: var(--font-inter);
+}
+
+.firstScreen {
+  display: flex;
+  flex-direction: column;
+  min-height: calc(100vh - var(--navbar-height) - 1rem);
+  min-height: calc(100svh - var(--navbar-height) - clamp(0.75rem, 2.5svh, 1.5rem));
+}
+
+.hero {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: clamp(0.75rem, 2vh, 1.5rem);
+  padding-top: 20px;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.hero h1 {
+  max-width: 10.5em;
+  font-family: var(--font-ibm);
+  font-size: clamp(2.55rem, 8.4vw, 8rem);
+  font-size: clamp(2.55rem, min(8.4vw, 16svh), 8rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.05em;
+}
+
+.heroMeta {
+  position: relative;
+  display: flex;
+  align-items:flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  top: -4rem;
+}
+
+.heroMeta p {
+  font-family: var(--font-ibm);
+  font-size: clamp(0.68rem, 1.25vw, 0.875rem);
+  font-weight: 500;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.terminalArt {
+  flex: none;
+  width: clamp(6.5rem, min(20vw, 26svh), 15rem);
+  aspect-ratio: 240 / 154;
+  background: url('/svgs/home-terminal.svg') center / contain no-repeat;
+}
+
+.intro,
+.activities {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem 3rem;
+}
+
+.intro {
+  padding-block: clamp(1.15rem, 3vh, 2.5rem);
+}
+
+.screenDivider {
+  width: 100%;
+  margin: 0;
+  border: 0;
+  border-top: 1px solid var(--border-color);
+}
+
+.intro p,
+.activities p,
+.featureCopy p {
+  max-width: 54ch;
+  color: var(--home-muted);
+  line-height: 1.6;
+}
+
+.intro p {
+  color: var(--primary-light);
+  text-align: justify;
+}
+
+.textLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  width: fit-content;
+  padding-block: 0.4rem;
+  border-bottom: 1px solid currentColor;
+  font-family: var(--font-ibm);
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.textLink:hover {
+  border-bottom-width: 2px;
+  padding-bottom: calc(0.4rem - 1px);
+}
+
+.textLink:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.intro .textLink,
+.activities .textLink {
+  flex-shrink: 0;
+}
+
+.publications {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  gap: 1rem;
+  margin-top: clamp(1.5rem, 4vw, 3.5rem);
+}
+
+.threads,
+.yearbook {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: flex-end;
+  min-height: 16rem;
+  min-width: 0;
+  padding: clamp(1.5rem, 3vw, 2.75rem);
+  overflow: hidden;
+}
+
+.threads {
+  background: var(--primary);
+  color: var(--white);
+}
+
+.yearbook {
+  background: #f1f5ff;
+  border: 1px solid var(--border-color);
+}
+
+.featureCopy {
+  position: relative;
+  z-index: 1;
+  width: 64%;
+}
+
+.home h2 {
+  font-family: var(--font-ibm);
+  font-size: clamp(1.85rem, 3.4vw, 3.25rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.065em;
+}
+
+.featureCopy p,
+.activities p {
+  margin-top: 0.75rem;
+}
+
+.featureCopy .textLink {
+  margin-top: 1.15rem;
+}
+
+.threads p {
+  color: #e0e8ff;
+}
+
+.threadsCover {
+  position: absolute;
+  top: 50%;
+  right: 5%;
+  width: 25%;
+  max-width: 9rem;
+  aspect-ratio: 181 / 258;
+  /* Frame one complete cover from the existing Threads collage. */
+  background: url('/images/Threads.png') left center / 739.23% auto no-repeat;
+  box-shadow: 0 0.75rem 1.75rem #00165b80;
+  transform: translateY(-50%) rotate(8deg);
+}
+
+.yearbookArt {
+  position: absolute;
+  top: 50%;
+  right: 9%;
+  width: 22%;
+  max-width: 7rem;
+  aspect-ratio: 3 / 4;
+  border: 1px solid #7891e2;
+  border-left-width: 5px;
+  border-radius: 0.2rem 0.4rem 0.4rem 0.2rem;
+  background: #e3ebff;
+  box-shadow: 0.45rem 0.45rem 0 #b9caf8, 0.85rem 0.85rem 0 #cfdaff;
+  transform: translateY(-55%) rotate(11deg);
+}
+
+.yearbookArt::after {
+  position: absolute;
+  inset: 23% 20% auto;
+  height: 25%;
+  border-block: 1px solid #7891e2;
+  content: '';
+}
+
+.activities {
+  margin-top: clamp(1.75rem, 4vw, 3.5rem);
+  padding-block: clamp(1.5rem, 3vw, 2.5rem);
+  border-block: 1px solid var(--border-color);
+}
+
+@media (max-width: 720px) {
+  .firstScreen {
+    min-height: 0;
+  }
+
+  .publications {
+    grid-template-columns: 1fr;
+  }
+
+  .threads,
+  .yearbook {
+    min-height: 13.5rem;
+  }
+}
+
+@media (max-width: 700px) {
+  .heroMeta {
+    top: -3rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .intro,
+  .activities {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 450px) {
+  .heroMeta {
+    top: -2rem;
+  }
+}
+
+@media (max-width: 410px) {
+  .heroMeta {
+    top: -1rem;
+  }
+}
+
+@media (max-width: 380px) {
+  .heroMeta {
+    top: 0px;
+  }
+}

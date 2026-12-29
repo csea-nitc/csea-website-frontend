@@ -1,70 +1,65 @@
-import { firstThree, formatBlog, formatEvent } from '@/lib/utils';
-import axios from 'axios';
-import LatestActivites from '@/components/activities/LatestActivites';
-import AboutMain from '@/components/main/AboutMain';
-import ThreadsMain from '@/components/main/Threads';
-import { BACKEND_URL } from '@/lib/constants';
+import Link from 'next/link'
+import styles from '@/styles/Home.module.css'
 
-export async function getServerSideProps() {
-  try {
-
-    let res = await axios.get(`${BACKEND_URL()}/api/trending-blog`, {
-      params: {
-        'populate[blog_posts][populate][authors]': true,
-        'populate[blog_posts][populate][blog_category]': true,
-        'populate[blog_posts][populate][cover_image]': true,
-				}
-		})
-		const trendingBlogs = res?.data?.data?.blog_posts?.map(formatBlog) ?? []
-
-    res = await axios.get(`${BACKEND_URL()}/api/events?populate=*`)
-		const events = res?.data?.data?.map(formatEvent)
-
-		events?.sort((a, b) => {
-      return new Date(b?.date) - new Date(a?.date); // Sort by descending order of date
-    });
-		const latestEvents = firstThree(events);
-
-    const response = await axios.get( `${BACKEND_URL()}/api/about-us-image`, {
-      params: {
-        populate: '*',
-      },
-    });
-    const imgData = response.data?.data?.img?.url;
-    const AboutImg = imgData ? BACKEND_URL() + imgData : null;
-
-    return {
-      props: {
-        trendingBlogs: trendingBlogs ?? [],
-        latestEvents: latestEvents ?? [],
-        AboutImg: AboutImg ?? null,
-      }
-    };
-  } catch (err) {
-		console.error(err)
-
-    return {
-      props: {
-        trendingBlogs: [],
-        latestEvents : []
-      }
-    };
-  }
-}
-
-export default function Home({ trendingBlogs, latestEvents, AboutImg }) {
-
+export default function Home() {
   return (
-    <main>
-      <section className="h-max absolute top-0 flex flex-col justify-center w-full pt-10">
+    <main className={styles.home}>
+      <div className={styles.firstScreen}>
+        <header className={styles.hero}>
+          <h1>Computer Science and Engineering Association</h1>
+          <div className={styles.heroMeta}>
+            <p>National Institute of Technology Calicut</p>
+            <div className={styles.terminalArt} aria-hidden="true" />
+          </div>
+        </header>
 
-        <AboutMain AboutImg={AboutImg} />
-        <ThreadsMain />
-        <LatestActivites latestEvents={latestEvents} title={'Latest Events'} more />
+        <div className={styles.intro}>
+          <p>
+            Computer Science and Engineering Association is an integral part of the Department of 
+            Computer Science and Engineering of NIT Calicut. We organize events which help in 
+            enhancing technical and scientific aptitude among students like coding competitions, 
+            technical workshops and talks by eminent researchers.
+          </p>
+          <Link href="/about" className={styles.textLink}>
+            About CSEA <span aria-hidden="true">↗</span>
+          </Link>
+        </div>
+        <hr className={styles.screenDivider} />
+      </div>
 
-        {/* <TrendingBlogs trendingBlogs={trendingBlogs} title={'Trending Blogs'} more={true} /> */}
+      <div className={styles.publications}>
+        <section className={styles.threads} aria-labelledby="threads-heading">
+          <div className={styles.featureCopy}>
+            <h2 id="threads-heading">Threads</h2>
+            <p>CSEA’s annual technology magazine.</p>
+            <Link href="/threads" className={styles.textLink}>
+              Read Threads <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
+          <div className={styles.threadsCover} aria-hidden="true" />
+        </section>
 
+        <section className={styles.yearbook} aria-labelledby="yearbook-heading">
+          <div className={styles.featureCopy}>
+            <h2 id="yearbook-heading">Yearbook</h2>
+            <p>A look back at the graduating batches of NIT Calicut CSE.</p>
+            <Link href="/yearbook" className={styles.textLink}>
+              Browse yearbooks <span aria-hidden="true">↗</span>
+            </Link>
+          </div>
+          <div className={styles.yearbookArt} aria-hidden="true" />
+        </section>
+      </div>
+
+      <section className={styles.activities} aria-labelledby="activities-heading">
+        <div>
+          <h2 id="activities-heading">Activities</h2>
+          <p>Explore coding competitions, workshops, and talks organized by CSEA.</p>
+        </div>
+        <Link href="/activities" className={styles.textLink}>
+          Explore events <span aria-hidden="true">↗</span>
+        </Link>
       </section>
     </main>
-  );
+  )
 }
