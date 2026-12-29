@@ -94,6 +94,7 @@
 .intro p {
   color: var(--primary-light);
   text-align: justify;
+  max-width: 80ch;
 }
 
 .textLink {
