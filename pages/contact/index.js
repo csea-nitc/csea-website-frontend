@@ -1,11 +1,7 @@
-import Navbar from '@/components/common/Navbar'
 import SubNav from '@/components/common/SubNav'
 import React from 'react'
 
 import styles from './contact.module.css'
-import TextInput from '@/components/input/TextInput'
-import TextArea from '@/components/input/TextArea'
-import Button from '@/components/common/Button'
 import Tag from '@/components/common/Tag'
 import Form from '@/components/contact/Form'
 
